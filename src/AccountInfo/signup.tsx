@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 
 export default function SignupPage() {
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false); // Password hide/show toggle
+  const [showPassword, setShowPassword] = useState(false); 
 
   const [formData, setFormData] = useState({
     name: "",
@@ -37,13 +37,12 @@ export default function SignupPage() {
     setErrors(allErrors);
     if (allErrors.name || allErrors.email || allErrors.password) return;
 
-    navigate("/sidebar"); // Updated path
+    navigate("/sidebar"); 
     message.success("Account Created Successfully!");
   };
 
   return (
     <div className="min-h-screen grid lg:grid-cols-[60%_40%] bg-slate-50">
-      {/* FORM SECTION */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -56,7 +55,6 @@ export default function SignupPage() {
           <p className="text-slate-600 mb-8 text-sm">Automate your HR in minutes</p>
 
           <form onSubmit={submitbtn}>
-            {/* Name Field */}
             <div className="mb-4">
               <label className="text-sm font-medium text-slate-700">Full Name</label>
               <div className="relative mt-1">
@@ -79,7 +77,6 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {/* Email Field */}
             <div className="mb-4">
               <label className="text-sm font-medium text-slate-700">Email Address</label>
               <div className="relative mt-1">
@@ -101,8 +98,6 @@ export default function SignupPage() {
                 {errors.email && <p className="text-red-500 text-[11px]">{errors.email}</p>}
               </div>
             </div>
-
-            {/* Password Field - FIXED */}
             <div className="mb-4">
               <label className="text-sm font-medium text-slate-700">Password</label>
               <div className="relative mt-1">
@@ -138,8 +133,6 @@ export default function SignupPage() {
                 )}
               </div>
             </div>
-
-            {/* Terms */}
             <div className="flex items-start gap-2 mb-6 mt-4">
               <input type="checkbox" className="mt-1 accent-blue-900 cursor-pointer h-4 w-4" />
               <p className="text-xs text-slate-600">
@@ -166,8 +159,6 @@ export default function SignupPage() {
           </p>
         </div>
       </motion.div>
-
-      {/* VISUAL SECTION */}
       <div className="hidden lg:flex flex-col items-center justify-center bg-gradient-to-br from-blue-900 to-slate-950 text-white p-12 relative overflow-hidden">
         <motion.div
           animate={{ y: [0, -15, 0] }}
@@ -182,8 +173,7 @@ export default function SignupPage() {
             Attendance, payroll, and team growth in one unified platform.
           </p>
         </motion.div>
-        
-        {/* Decorative elements */}
+    
         <div className="absolute top-[-10%] right-[-10%] w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
       </div>
