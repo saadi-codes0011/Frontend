@@ -17,9 +17,6 @@ const staggerContainer = {
 
 export default function LandingPage() {
   const navigate = useNavigate()
-  const gotodashboard = () => {
-    navigate("/sidebar")
-  }
   return (
     <div className="w-full scroll-smooth text-slate-800 bg-white font-sans overflow-x-hidden">
       <Navbar />
@@ -46,7 +43,7 @@ export default function LandingPage() {
             transition={{ delay: 0.4 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <div onClick={gotodashboard}>
+            <div onClick={()=>navigate("/dashboard")}>
               <PrimaryButton text="Get Started for Free" />
               </div>
             <OutlineButton text="Watch Demo" />
@@ -128,3 +125,17 @@ function StepCard({ step, title, desc }: any) {
     </motion.div>
   );
 }
+
+
+
+
+
+
+
+// echo "# Frontend" >> README.md
+// git init
+// git add README.md
+// git commit -m "first commit"
+// git branch -M main
+// git remote add origin https://github.com/saadi-codes0011/Frontend.git
+// git push -u origin main
